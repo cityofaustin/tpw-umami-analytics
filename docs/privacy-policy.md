@@ -1,12 +1,12 @@
 # Privacy notice: Umami analytics
 
-Use this section on any site that loads the Umami tracking script (e.g. [data.mobility.austin.gov](https://data.mobility.austin.gov)). You can copy it into your existing Privacy page or link to it.
+Use this section on any site that loads the Umami tracking script (ex: [data.mobility.austin.gov](https://data.mobility.austin.gov)). You can copy it into your existing Privacy page or link to it.
 
 ---
 
 ## Analytics (Umami)
 
-We use **Umami**, a privacy-focused analytics tool hosted on City of Austin infrastructure, to understand how our site is used. We do **not** use cookies for analytics.
+We use **[Umami](https://umami.is)**, a privacy-focused analytics tool hosted on City of Austin infrastructure, to understand how our site is used. We do **not** use cookies for analytics. Not using cookies means we do not track or store information that could identify you across different sites or visits, which is important for protecting your privacy.
 
 **What we collect**
 
@@ -24,7 +24,7 @@ Analytics data is stored on City of Austin systems (AWS). It is not sold or shar
 
 **No cookie banner**
 
-Because Umami does not use cookies or collect personally identifiable information, we do not require cookie consent to run this analytics. If your jurisdiction or policy requires it, you can still disclose this analytics practice in your privacy policy and, if applicable, cite legitimate interest as the legal basis.
+Because Umami does not use cookies or collect personally identifiable information, we do not require cookie consent to run this analytics. However, we still think its important to disclose our analytics practice for transparency with our stakeholders and users.
 
 ---
 
