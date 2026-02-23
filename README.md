@@ -53,4 +53,4 @@ Umami runs on a single EC2 instance in **us-east-1**, with Docker Compose (Umami
 
 ## Docs
 
-<!-- List or link to docs/ for full guides, learnings, tool comparison. -->
+- [Privacy notice (Umami analytics)](docs/privacy-policy.md) — Wording for site privacy pages
