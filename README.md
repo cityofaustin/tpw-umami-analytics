@@ -6,7 +6,7 @@ Privacy-focused, self-hosted pageview and event analytics for City of Austin Tra
 
 ## Overview
 
-This repo holds the deployment config (Docker Compose, Caddy) and documentation for ATD’s self-hosted [Umami](https://umami.is) instance for website analytics. The dashboard is available at **https://umami.austinmobility.io**. We use it to collect privacy-friendly pageview and event data from public-facing sites such as:
+This repo holds deployment config and documentation for ATD’s self-hosted [Umami](https://umami.is) instance for website analytics. The dashboard is available at **https://umami.austinmobility.io**. We use it to collect privacy-friendly pageview and event data from public-facing sites such as:
 
 - [Data & Performance Hub](https://data.mobility.austin.gov) (including the Traffic Cameras page)
 - more soon...
@@ -17,25 +17,27 @@ All data stays on our AWS infrastructure; no cookies or PII are collected.
 
 **Use the live dashboard:** Open [https://umami.austinmobility.io](https://umami.austinmobility.io) and log in with the credentials in 1Password (**"Umami Analytics Login"**).
 
-**Run Umami locally (optional):** With Docker and Docker Compose installed, clone this repo, add a `.env` from `.env.example` (set `POSTGRES_PASSWORD` and `APP_SECRET`), then run `docker compose up -d`. The app will be at http://localhost:3000 (no Caddy/HTTPS locally).
+**Run Umami locally (optional):** With Docker and Docker Compose installed, clone this repo, add a `.env` from `.env.example` (set `POSTGRES_PASSWORD` and `APP_SECRET`), then run `docker compose up -d`. The app will be at http://localhost:3000.
+
+- `docker-compose.bastion.yml` -> bastion/HAProxy setup (Umami + DB only)
 
 **Manage the server (SSH + Docker):** To work on the EC2 instance, SSH in with your key, then run Docker Compose from the project directory. Common commands:
 
-| Command                                                 | Purpose                                                         |
-| ------------------------------------------------------- | --------------------------------------------------------------- |
-| `ssh -i ~/.ssh/<key>.pem ec2-user@<instance-public-ip>` | Connect to the instance                                         |
-| `cd umami-analytics`                                    | Go to the app directory (or wherever the repo is cloned)        |
-| `docker compose ps`                                     | List containers (umami, umami-db, caddy) and their status       |
-| `docker compose logs -f umami`                          | Stream Umami app logs                                           |
-| `docker compose logs -f umami-db`                       | Stream PostgreSQL logs                                          |
-| `docker compose restart umami`                          | Restart the Umami app only                                      |
-| `docker compose up -d`                                  | Start (or recreate) all services in the background              |
-| `docker compose down`                                   | Stop all services (add `-v` to remove DB volume; use with care) |
-| `docker compose pull && docker compose up -d`           | Pull latest images and restart (e.g. to update Umami)           |
+| Command                                                                                                   | Purpose                                                             |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ssh -i ~/.ssh/<key>.pem ec2-user@<instance-public-ip>`                                                   | Connect to the instance                                             |
+| `cd umami-analytics`                                                                                      | Go to the app directory (or wherever the repo is cloned)            |
+| `docker compose -f docker-compose.bastion.yml ps`                                                         | List bastion containers (umami, umami-db) and their status          |
+| `docker compose -f docker-compose.bastion.yml logs -f umami`                                              | Stream Umami app logs                                               |
+| `docker compose -f docker-compose.bastion.yml logs -f umami-db`                                           | Stream PostgreSQL logs                                              |
+| `docker compose -f docker-compose.bastion.yml restart umami`                                              | Restart the Umami app only                                          |
+| `docker compose -f docker-compose.bastion.yml up -d`                                                      | Start (or recreate) bastion services in the background              |
+| `docker compose -f docker-compose.bastion.yml down`                                                       | Stop bastion services (add `-v` to remove DB volume; use with care) |
+| `docker compose -f docker-compose.bastion.yml pull && docker compose -f docker-compose.bastion.yml up -d` | Pull latest images and restart                                      |
 
 ## Deployment (AWS)
 
-Umami runs on a single EC2 instance in **us-east-1**, with Docker Compose (Umami app, PostgreSQL, Caddy for HTTPS). DNS for **umami.austinmobility.io** is in Route 53.
+Umami runs on a single EC2 instance in **us-east-1**. For permanent infrastructure, bastion uses `docker-compose.bastion.yml` (Umami + PostgreSQL), and HTTPS/DNS routing is handled by the shared HAProxy stack (`dts-services-haproxy`) and Route 53.
 
 **Quick links (AWS Console, same account):**
 
@@ -54,3 +56,5 @@ Umami runs on a single EC2 instance in **us-east-1**, with Docker Compose (Umami
 ## Docs
 
 - [Privacy notice (Umami analytics)](docs/privacy-policy.md) — Wording for site privacy pages
+- [Bastion env template](.env.bastion.example)
+- [Bastion compose file](docker-compose.bastion.yml)
