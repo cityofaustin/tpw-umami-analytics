@@ -21,19 +21,19 @@ All data stays on our AWS infrastructure; no cookies or PII are collected.
 
 - `docker-compose.bastion.yml` -> bastion/HAProxy setup (Umami + DB only)
 
-**Manage the server (SSH + Docker):** To work on the EC2 instance, SSH in with your key, then run Docker Compose from the project directory. Common commands:
+**Manage the server (SSH + Docker):** Connect to the [RDS bastion host](https://app.gitbook.com/o/-LzDQOVGhTudbKRDGpUA/s/-M4Ul-hSBiM-3KkOynqS/servers/rds-bastion-host-ec2-instance), then run Docker Compose from the Umami project directory. Common commands:
 
-| Command                                                                                                   | Purpose                                                             |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ssh -i ~/.ssh/<key>.pem ec2-user@<instance-public-ip>`                                                   | Connect to the instance                                             |
-| `cd umami-analytics`                                                                                      | Go to the app directory (or wherever the repo is cloned)            |
-| `docker compose -f docker-compose.bastion.yml ps`                                                         | List bastion containers (umami, umami-db) and their status          |
-| `docker compose -f docker-compose.bastion.yml logs -f umami`                                              | Stream Umami app logs                                               |
-| `docker compose -f docker-compose.bastion.yml logs -f umami-db`                                           | Stream PostgreSQL logs                                              |
-| `docker compose -f docker-compose.bastion.yml restart umami`                                              | Restart the Umami app only                                          |
-| `docker compose -f docker-compose.bastion.yml up -d`                                                      | Start (or recreate) bastion services in the background              |
-| `docker compose -f docker-compose.bastion.yml down`                                                       | Stop bastion services (add `-v` to remove DB volume; use with care) |
-| `docker compose -f docker-compose.bastion.yml pull && docker compose -f docker-compose.bastion.yml up -d` | Pull latest images and restart                                      |
+| Command                                                                                                                              | Purpose                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| See [bastion host docs](https://app.gitbook.com/o/-LzDQOVGhTudbKRDGpUA/s/-M4Ul-hSBiM-3KkOynqS/servers/rds-bastion-host-ec2-instance) | Connect to the bastion host                                         |
+| `cd /srv/umami-analytics`                                                                                                            | Go to the Umami app directory on the bastion                        |
+| `docker compose -f docker-compose.bastion.yml ps`                                                                                    | List bastion containers (umami, umami-db) and their status          |
+| `docker compose -f docker-compose.bastion.yml logs -f umami`                                                                         | Stream Umami app logs                                               |
+| `docker compose -f docker-compose.bastion.yml logs -f umami-db`                                                                      | Stream PostgreSQL logs                                              |
+| `docker compose -f docker-compose.bastion.yml restart umami`                                                                         | Restart the Umami app only                                          |
+| `docker compose -f docker-compose.bastion.yml up -d`                                                                                 | Start (or recreate) bastion services in the background              |
+| `docker compose -f docker-compose.bastion.yml down`                                                                                  | Stop bastion services (add `-v` to remove DB volume; use with care) |
+| `docker compose -f docker-compose.bastion.yml pull && docker compose -f docker-compose.bastion.yml up -d`                            | Pull latest images and restart                                      |
 
 ## Deployment (AWS)
 
