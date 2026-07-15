@@ -17,7 +17,7 @@ All data stays on our AWS infrastructure; no cookies or PII are collected.
 
 **Use the live dashboard:** Open [https://umami.austinmobility.io](https://umami.austinmobility.io) and log in with the credentials in 1Password (**"Umami Analytics Login"**).
 
-**Run Umami locally (optional):** With Docker and Docker Compose installed, clone this repo, add a `.env` from `.env.example` (set `POSTGRES_PASSWORD` and `APP_SECRET`), then run `docker compose up -d`. The app will be at http://localhost:3000.
+**Run Umami locally (optional):** With Docker and Docker Compose installed, clone this repo, add a `.env` from `.env.bastion.example` (set `POSTGRES_PASSWORD` and `APP_SECRET`), then run `docker compose up -d`. The app will be at http://localhost:3000.
 
 - `docker-compose.bastion.yml` -> bastion/HAProxy setup (Umami + DB only)
 
