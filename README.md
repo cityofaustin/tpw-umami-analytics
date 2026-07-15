@@ -6,7 +6,7 @@ Privacy-focused, self-hosted pageview and event analytics for City of Austin Tra
 
 ## Overview
 
-This repo holds deployment config and documentation for ATD’s self-hosted [Umami](https://umami.is) instance for website analytics. The dashboard is available at **https://umami.austinmobility.io**. We use it to collect privacy-friendly pageview and event data from public-facing sites such as:
+This repo holds deployment config and documentation for TPW's self-hosted [Umami](https://umami.is) instance for website analytics. The dashboard is available at **https://umami.austinmobility.io**. We use it to collect privacy-friendly pageview and event data from public-facing sites such as:
 
 - [Data & Performance Hub](https://data.mobility.austin.gov) (including the Traffic Cameras page)
 - more soon...
