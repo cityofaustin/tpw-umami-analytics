@@ -1,3 +1,0 @@
-umami.austinmobility.io {
-    reverse_proxy umami:3000
-}
