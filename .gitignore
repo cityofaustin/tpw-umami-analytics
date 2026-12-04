@@ -21,3 +21,5 @@ Thumbs.db
 *.log
 tmp/
 temp/
+
+rds-global-bundle.pem
